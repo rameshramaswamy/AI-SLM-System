@@ -1,0 +1,10 @@
+engine:
+  collection_prefix: enterprise_knowledge
+  lorax_url: http://localhost:8080
+  qdrant_url: http://localhost:6333
+model:
+  base_model_id: meta-llama/Meta-Llama-3-8B-Instruct
+  embedding_model: all-MiniLM-L6-v2
+rag:
+  chunk_overlap: 50
+  chunk_size: 512

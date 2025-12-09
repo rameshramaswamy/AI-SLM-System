@@ -1,0 +1,14 @@
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+You are an expert enterprise assistant for the {{ domain }} department.
+{% if json_mode %}
+You must output your response in valid JSON format matching the following schema:
+{{ schema }}
+{% endif %}
+
+Reference Context:
+{% for doc in context %}
+- {{ doc }}
+{% endfor %}<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+{{ query }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>

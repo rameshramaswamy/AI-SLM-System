@@ -1,0 +1,31 @@
+proxy:
+  orchestrator_url: http://localhost:8000
+security:
+  auth:
+    algorithm: HS256
+    issuer: enterprise_idp
+    secret_key: CHANGE_ME_IN_PROD
+  pii_enabled: true
+  pii_entities:
+  - PHONE_NUMBER
+  - EMAIL_ADDRESS
+  - CREDIT_CARD
+  - US_SSN
+  - PERSON
+  rbac_policies:
+    accounting:
+    - accountant
+    - cfo
+    - auditor
+    auditing:
+    - auditor
+    - compliance_officer
+    general:
+    - employee
+    marketing:
+    - marketing_lead
+    - admin
+    sales:
+    - sales_rep
+    - manager
+    - admin

@@ -1,0 +1,47 @@
+app:
+  host: 0.0.0.0
+  port: 8000
+  title: Enterprise SLM Orchestrator
+  version: 1.0.0
+engine_config_path: ../slm_engine/configs/engine_config.yaml
+redis:
+  db: 0
+  host: localhost
+  port: 6379
+  ttl: 3600
+router:
+  model_name: all-MiniLM-L6-v2
+  routes:
+    accounting:
+    - tax
+    - gaap
+    - balance sheet
+    - ledger
+    - invoice
+    - depreciation
+    - audit trail
+    auditing:
+    - compliance
+    - risk
+    - sox
+    - fraud
+    - control
+    - iso
+    - regulation
+    marketing:
+    - seo
+    - blog
+    - tweet
+    - social media
+    - brand
+    - campaign
+    - copywriting
+    sales:
+    - pricing
+    - discount
+    - lead
+    - competitor
+    - crm
+    - proposal
+    - negotiation
+  threshold: 0.35

@@ -1,0 +1,14 @@
+k8s:
+  namespace: slm-enterprise
+  replicas:
+    gate: 2
+    lorax: 1
+    orchestrator: 2
+mlops:
+  experiment_name: Enterprise_SLM_Evolution
+  feedback_source: ../slm_factory/data/feedback
+  retraining:
+    epochs: 1
+    learning_rate: 1.0e-05
+    min_samples: 10
+  tracking_uri: sqlite:///mlflow.db

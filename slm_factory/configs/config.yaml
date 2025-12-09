@@ -1,0 +1,26 @@
+
+hardware:
+  precision: "bf16" # Change to "fp16" if using T4/V100 GPUs. Use "bf16" for A10/A100/H100.
+
+project:
+  name: "Enterprise_SLM_Core"
+  base_model: "unsloth/llama-3-8b-Instruct-bnb-4bit"
+  domains: ["accounting", "sales", "marketing", "auditing"]
+
+paths:
+  raw_data: "./data/raw" # Place your .pdf files here inside domain folders
+  processed_data: "./slm_factory/artifacts/datasets"
+  adapters: "./slm_factory/artifacts/adapters"
+
+remote:
+  s3_bucket: "my-enterprise-models-bucket"
+
+training:
+  max_seq_length: 2048
+  load_in_4bit: True
+  r: 16
+  lora_alpha: 16
+  batch_size: 2
+  max_steps: 60 
+  learning_rate: 2e-4
+  dataset_num_proc: 4

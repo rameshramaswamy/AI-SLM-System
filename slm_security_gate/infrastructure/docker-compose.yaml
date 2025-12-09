@@ -1,0 +1,31 @@
+version: "3"
+
+services:
+  # The Reverse Proxy / Ingress
+  traefik:
+    image: traefik:v2.10
+    command:
+      - "--api.insecure=true"
+      - "--providers.docker=true"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "80:80"
+      - "8082:8080" # Dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # The Security Service (Our Python App)
+  security_gate:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.security # Needs a Dockerfile
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gate.rule=PathPrefix(`/api`)"
+      - "traefik.http.services.gate.loadbalancer.server.port=8081"
+      # Rate Limiting Middleware (Traefik Native)
+      - "traefik.http.middlewares.ratelimit.ratelimit.average=100"
+      - "traefik.http.middlewares.ratelimit.ratelimit.burst=50"
+      - "traefik.http.routers.gate.middlewares=ratelimit"
+    environment:
+      - ORCHESTRATOR_URL=http://orchestrator:8000
