@@ -11,7 +11,7 @@ Instead of a single massive model, this platform utilizes a **Multi-LoRA Archite
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 The platform is modularized into 6 distinct layers, designed for microservices deployment on Kubernetes.
 
@@ -49,7 +49,7 @@ graph TD
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 - **Multi-LoRA Serving:** dynamic loading of adapters (Sales, Audit, Tax) allows 4+ domains to run on a single 24GB GPU.
 - **Hybrid RAG:** Combines Dense Vectors (Semantic) and Sparse Vectors (Keywords) + Cross-Encoder Reranking for high-precision retrieval.
@@ -59,7 +59,7 @@ graph TD
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Component          | Technology           | Purpose                                       |
 | :----------------- | :------------------- | :-------------------------------------------- |
@@ -87,7 +87,7 @@ graph TD
 
 ---
 
-## ⚡ Quick Start Guide
+##  Quick Start Guide
 
 ### Prerequisites
 
@@ -156,7 +156,7 @@ npm run dev
 
 ---
 
-## 🤖 MLOps Automation (Phase 6)
+##  MLOps Automation (Phase 6)
 
 The platform includes a self-healing pipeline.
 
@@ -173,7 +173,7 @@ The platform includes a self-healing pipeline.
 
 ---
 
-## 🔐 Configuration
+##  Configuration
 
 ### Environment Variables
 
@@ -199,7 +199,7 @@ rbac_policies:
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 1.  Fork the repository.
 2.  Create a feature branch: `git checkout -b feature/new-adapter`.
@@ -209,6 +209,6 @@ rbac_policies:
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
